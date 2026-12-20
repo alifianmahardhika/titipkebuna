@@ -9,7 +9,8 @@
     "dev:api": "bun --watch server/dev.ts",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "db:migrate": "bun scripts/migrate.ts",
+    "db:migrate": "bun scripts/migrate.mjs",
+    "build:netlify": "node scripts/migrate.mjs --if-enabled && npm run build",
     "db:seed": "bun scripts/seed.ts"
   },
   "dependencies": {
