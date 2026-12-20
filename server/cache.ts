@@ -1,11 +1,7 @@
-import { Redis } from "@upstash/redis";
+import { redis } from "./redis";
 
-// Redis via HTTP (Upstash) supaya jalan di serverless Netlify.
+// Redis via HTTP (Upstash) supaya jalan di serverless Netlify; klien ada di ./redis.
 // Tanpa env, pakai cache memori (cukup untuk development lokal).
-const url = process.env.UPSTASH_REDIS_REST_URL;
-const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-const redis = url && token ? new Redis({ url, token }) : null;
-
 const mem = new Map<string, unknown>();
 
 // TTL hanya jaring pengaman; cache utamanya dihapus manual saat data berubah.
