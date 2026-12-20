@@ -15,6 +15,8 @@ export type Trip = {
   currency: string;
   notes: string;
   contact_wa: string;
+  /** Hanya ada di respons admin; API publik tidak mengirimnya. */
+  drop_off_address?: string;
   status: "open" | "closed";
   booked_kg: number;
   remaining_kg: number;
@@ -47,6 +49,7 @@ export type OrderView = {
   notes: string;
   estimated_cost: number;
   contact_wa: string;
+  drop_off_address: string;
   editable: boolean;
   max_weight_kg: number;
   trip: {

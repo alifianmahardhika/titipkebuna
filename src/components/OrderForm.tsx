@@ -62,7 +62,7 @@ export default function OrderForm({ mode, pricePerKg, maxKg, initial, onSubmit, 
       <div className="grid gap-1">
         <span className="text-sm font-medium">Nomor WhatsApp</span>
         <PhoneInput code={code} number={number} onCode={setCode} onNumber={setNumber} />
-        <span className="text-xs text-stone-500">Tanpa angka 0 di depan, mis. 81234567890</span>
+        <span className="text-xs text-sand-500">Tanpa angka 0 di depan, mis. 81234567890</span>
       </div>
 
       <label className="grid gap-1">
@@ -79,11 +79,11 @@ export default function OrderForm({ mode, pricePerKg, maxKg, initial, onSubmit, 
           onChange={(e) => setWeight(e.target.value)}
           required
         />
-        <span className="text-xs text-stone-500">
+        <span className="text-xs text-sand-500">
           Maksimal {maxKg} kg
           {validKg && (
             <>
-              {" "}· Estimasi biaya: <b className="text-stone-800">{yen(kg * pricePerKg)}</b> (belum termasuk ongkir lokal)
+              {" "}· Estimasi biaya: <b className="text-sand-800">{yen(kg * pricePerKg)}</b> (belum termasuk ongkir lokal)
             </>
           )}
         </span>
@@ -101,34 +101,34 @@ export default function OrderForm({ mode, pricePerKg, maxKg, initial, onSubmit, 
 
       <label className="grid gap-1">
         <span className="text-sm font-medium">
-          Catatan <span className="text-stone-400 font-normal">(opsional)</span>
+          Catatan <span className="text-sand-400 font-normal">(opsional)</span>
         </span>
         <textarea className="field min-h-16" value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={1000} />
       </label>
 
       {mode === "create" && (
-        <label className="flex items-start gap-3 rounded-xl bg-stone-100 p-3 text-sm">
-          <input type="checkbox" className="mt-0.5 size-5 accent-rose-600 shrink-0" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
+        <label className="flex items-start gap-3 rounded-xl bg-sand-100 p-3 text-sm">
+          <input type="checkbox" className="mt-0.5 size-5 accent-clay-600 shrink-0" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
           <span>Saya sudah membaca daftar barang terlarang dan menjamin titipan saya tidak mengandung barang tersebut.</span>
         </label>
       )}
 
       {error && (
-        <p role="alert" className="rounded-xl bg-rose-100 px-3 py-2 text-sm text-rose-800">
+        <p role="alert" className="rounded-xl bg-clay-100 px-3 py-2 text-sm text-clay-800">
           {error}
         </p>
       )}
 
       <div className="flex gap-2">
         {onCancel && (
-          <button type="button" onClick={onCancel} className="rounded-xl border border-stone-300 px-4 py-3 font-semibold">
+          <button type="button" onClick={onCancel} className="rounded-xl border border-sand-300 px-4 py-3 font-semibold">
             Batal
           </button>
         )}
         <button
           type="submit"
           disabled={busy}
-          className="flex-1 rounded-xl bg-rose-600 px-4 py-3 font-semibold text-white active:bg-rose-700 disabled:opacity-60"
+          className="flex-1 rounded-xl bg-clay-600 px-4 py-3 font-semibold text-white active:brightness-90 disabled:opacity-60"
         >
           {busy ? "Mengirim…" : mode === "create" ? "Kirim titipan" : "Simpan perubahan"}
         </button>

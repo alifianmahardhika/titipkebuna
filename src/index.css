@@ -2,6 +2,78 @@
 
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+
+  /* Earth tone: terakota (aksen), pasir/beige (netral), lumut (sukses), ochre (peringatan) */
+  --color-clay-50: #fbf1ec;
+  --color-clay-100: #f6e0d4;
+  --color-clay-200: #ecc0a8;
+  --color-clay-300: #e0987a;
+  --color-clay-400: #d27650;
+  --color-clay-500: #c05f3a;
+  --color-clay-600: #a84c2d;
+  --color-clay-700: #8a3d26;
+  --color-clay-800: #703324;
+  --color-clay-900: #5c2d21;
+
+  --color-sand-50: #faf6ef;
+  --color-sand-100: #f3ecde;
+  --color-sand-200: #e8dcc6;
+  --color-sand-300: #d6c5a8;
+  --color-sand-400: #b8a384;
+  --color-sand-500: #8f7c60;
+  --color-sand-600: #6f5f49;
+  --color-sand-700: #574a39;
+  --color-sand-800: #3f352a;
+  --color-sand-900: #2b241c;
+
+  --color-moss-100: #e3e8cc;
+  --color-moss-500: #7a8a3e;
+  --color-moss-600: #657332;
+  --color-moss-700: #505c29;
+  --color-moss-800: #3e4720;
+
+  --color-ochre-100: #f5e5b8;
+  --color-ochre-400: #d4a62f;
+  --color-ochre-500: #b98a1c;
+  --color-ochre-800: #6b4e10;
+
+  --color-surface: #ffffff;
+}
+
+/* Dark mode: skala dibalik, jadi komponen tidak perlu varian dark: satu per satu. */
+.dark {
+  color-scheme: dark;
+  --color-surface: #2a231c;
+
+  --color-sand-50: #1f1a15;
+  --color-sand-100: #2a231c;
+  --color-sand-200: #3a3128;
+  --color-sand-300: #4d4237;
+  --color-sand-400: #9a876b;
+  --color-sand-500: #b3a187;
+  --color-sand-600: #c9b99f;
+  --color-sand-700: #dccfb8;
+  --color-sand-800: #eadfcb;
+  --color-sand-900: #f5eddd;
+
+  --color-clay-50: #2e1d17;
+  --color-clay-100: #3d241b;
+  --color-clay-200: #5c3426;
+  --color-clay-300: #8a4a32;
+  --color-clay-400: #d27650;
+  --color-clay-500: #d9714a;
+  --color-clay-600: #b9532f;
+  --color-clay-700: #eb9b7b;
+  --color-clay-800: #f2b9a0;
+  --color-clay-900: #f8d3c2;
+
+  --color-moss-100: #2c3418;
+  --color-moss-500: #8a9c48;
+  --color-moss-800: #cbd79a;
+
+  --color-ochre-100: #3d3010;
+  --color-ochre-500: #d4a62f;
+  --color-ochre-800: #f0d58a;
 }
 
 html {
@@ -9,9 +81,9 @@ html {
 }
 
 body {
-  @apply bg-stone-50 text-stone-800 antialiased;
+  @apply bg-sand-50 text-sand-800 antialiased;
 }
 
 .field {
-  @apply w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-200;
+  @apply w-full rounded-xl border border-sand-300 bg-surface px-3.5 py-2.5 text-base outline-none transition focus:border-clay-500 focus:ring-2 focus:ring-clay-200;
 }

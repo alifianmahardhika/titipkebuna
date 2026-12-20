@@ -30,6 +30,12 @@ function presentTrip(r: Row): PresentedTrip {
   return { ...r, booked_kg: booked, remaining_kg: remaining, state };
 }
 
+// Alamat pengiriman hanya boleh tampil setelah orang submit titipan, jadi disembunyikan dari API publik.
+function publicTrip(r: Row) {
+  const { drop_off_address: _hidden, ...rest } = presentTrip(r);
+  return rest;
+}
+
 // Trip mendatang dulu (tanggal berangkat terdekat), yang sudah lewat di bawah.
 function sortTrips<T extends Row>(rows: T[]) {
   const t = today();
@@ -54,13 +60,13 @@ const loadTrip = (slug: string) =>
 
 app.get("/trips", async (c) => {
   const rows = await loadTrips();
-  return c.json(sortTrips(rows.map(presentTrip)));
+  return c.json(sortTrips(rows.map(publicTrip)));
 });
 
 app.get("/trips/:slug", async (c) => {
   const row = await loadTrip(c.req.param("slug"));
   if (!row) return c.json({ error: "Trip tidak ditemukan" }, 404);
-  return c.json(presentTrip(row));
+  return c.json(publicTrip(row));
 });
 
 const baseOrderSchema = z.object({
@@ -108,6 +114,7 @@ function orderView(o: Row, trip: Trip) {
     notes: o.notes,
     estimated_cost: Math.round(Number(o.weight_kg) * Number(trip.price_per_kg)),
     contact_wa: trip.contact_wa,
+    drop_off_address: String(trip.drop_off_address ?? ""),
     editable,
     max_weight_kg: editable ? +(Number(trip.remaining_kg) + Number(o.weight_kg)).toFixed(2) : Number(o.weight_kg),
     trip: {
@@ -260,6 +267,7 @@ const tripSchema = z.object({
   price_per_kg: z.number().int().positive(),
   notes: z.string().default(""),
   contact_wa: z.string().regex(/^\d{6,16}$/, "Nomor WA tanpa + dan spasi"),
+  drop_off_address: z.string().trim().max(1000).default(""),
   status: z.enum(["open", "closed"]).default("open"),
 });
 
@@ -274,9 +282,9 @@ admin.post("/trips", async (c) => {
   const t = p.data;
   try {
     await db.execute({
-      sql: `INSERT INTO trips (slug,title,origin,destination,arrival_city,depart_date,cutoff_date,arrival_date,quota_kg,price_per_kg,notes,contact_wa,status)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
-      args: [t.slug, t.title, t.origin, t.destination, t.arrival_city, t.depart_date, t.cutoff_date, t.arrival_date, t.quota_kg, t.price_per_kg, t.notes, t.contact_wa, t.status],
+      sql: `INSERT INTO trips (slug,title,origin,destination,arrival_city,depart_date,cutoff_date,arrival_date,quota_kg,price_per_kg,notes,contact_wa,drop_off_address,status)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+      args: [t.slug, t.title, t.origin, t.destination, t.arrival_city, t.depart_date, t.cutoff_date, t.arrival_date, t.quota_kg, t.price_per_kg, t.notes, t.contact_wa, t.drop_off_address, t.status],
     });
   } catch {
     return c.json({ error: "Slug sudah dipakai" }, 409);
@@ -292,8 +300,8 @@ admin.put("/trips/:id", async (c) => {
   const id = Number(c.req.param("id"));
   const old = await db.execute({ sql: "SELECT slug FROM trips WHERE id = ?", args: [id] });
   await db.execute({
-    sql: `UPDATE trips SET slug=?,title=?,origin=?,destination=?,arrival_city=?,depart_date=?,cutoff_date=?,arrival_date=?,quota_kg=?,price_per_kg=?,notes=?,contact_wa=?,status=? WHERE id=?`,
-    args: [t.slug, t.title, t.origin, t.destination, t.arrival_city, t.depart_date, t.cutoff_date, t.arrival_date, t.quota_kg, t.price_per_kg, t.notes, t.contact_wa, t.status, id],
+    sql: `UPDATE trips SET slug=?,title=?,origin=?,destination=?,arrival_city=?,depart_date=?,cutoff_date=?,arrival_date=?,quota_kg=?,price_per_kg=?,notes=?,contact_wa=?,drop_off_address=?,status=? WHERE id=?`,
+    args: [t.slug, t.title, t.origin, t.destination, t.arrival_city, t.depart_date, t.cutoff_date, t.arrival_date, t.quota_kg, t.price_per_kg, t.notes, t.contact_wa, t.drop_off_address, t.status, id],
   });
   await invalidateTrip(t.slug, old.rows[0]?.slug as string | undefined);
   return c.json({ ok: true });

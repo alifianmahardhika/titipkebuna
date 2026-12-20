@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS trips (
   currency TEXT NOT NULL DEFAULT 'JPY',
   notes TEXT NOT NULL DEFAULT '',
   contact_wa TEXT NOT NULL DEFAULT '',
+  drop_off_address TEXT NOT NULL DEFAULT '',
   status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'closed')),
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
